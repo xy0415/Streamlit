@@ -55,7 +55,7 @@ function parsePage(html,path,pick,kickoff,books){
  const stamp=html.match(/last update (\d{2})\.(\d{2})\.(\d{4}) (\d{2}:\d{2})/);
  if(!stamp)return [];
  const capturedAt=stamp[3]+'-'+stamp[2]+'-'+stamp[1]+'T'+stamp[4]+':00Z';
- if(!(Date.parse(capturedAt)<Date.parse(kickoff)))return [];
+ if(!(Date.parse(capturedAt)<Date.parse(kickoff))||Date.parse(capturedAt)>Date.now())return [];
  const chosen=new Map(),conflicts=new Set();
  const labels={totals:'Over/Under',double:'Double Chance',winner:'Standard 1X2',btts:'BTS'};
  const oddsSection=html.slice(0,stamp.index);
