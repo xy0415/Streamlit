@@ -62,6 +62,13 @@ test('accept exact-market prices from additional bookmakers',()=>{
  assert.equal(quotesFor(rows,{...pick,line:2.5},'2026-11-20T08:00:00Z').length,0);
 });
 
+test('reject future quotes and malformed kickoffs instead of treating them as pre-match',()=>{
+ const pick=selection({market:'全場總進球大 1.5'});
+ const row={update:new Date(Date.now()+3600000).toISOString(),bookmakers:[{name:'1xBet',bets:[{name:'Goals Over/Under',values:[{value:'Over 1.5',odd:'1.45'}]}]}]};
+ assert.deepEqual(quotesFor([row],pick,new Date(Date.now()+7200000).toISOString()),[]);
+ assert.deepEqual(quotesFor([{...row,update:'2026-11-20T06:00:00Z'}],pick,'not-a-date'),[]);
+});
+
 test('recovered historical prices are tied to their exact date, teams and goal line',async()=>{
  const {reportOdds}=require('../parlay-odds');
  const picks=[{id:'m',date:'2026-11-23',time:'01:00',home:'AC Milan',away:'Frosinone',market:'全場總進球大 1.5',group:'串關單'},
