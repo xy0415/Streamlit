@@ -62,9 +62,11 @@ function matchPrice(bet,pick){
 
 function quotesFor(rows,pick,kickoff,latest=false){
  const chosen=new Map();
+ const start=Date.parse(kickoff),now=Date.now();
+ if(!Number.isFinite(start))return [];
  for(const row of rows){
   const observed=Date.parse(row.update);
-  if(!Number.isFinite(observed)||observed>=Date.parse(kickoff))continue;
+  if(!Number.isFinite(observed)||observed>=start||observed>now)continue;
   for(const book of row.bookmakers||[]){
    const key=String(book.name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
    if(!key)continue;
